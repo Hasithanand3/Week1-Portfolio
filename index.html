@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dara | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">Dara.</h2>
+
+            <button class="hamburger" id="hamburger"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
+                ☰
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+
+    <div>
+        <img src="images/profile.jpeg"
+             alt="Dara Hasithanand"
+             class="profile-photo">
+
+        <p class="subtitle">Hello, I'm</p>
+        <h1>Dara Hasithanand</h1>
+        <h3>Frontend Developer</h3>
+
+        <p>
+            I build responsive websites and interactive
+            web applications using modern technologies.
+        </p>
+
+        <a href="#projects" class="btn">View My Work</a>
+    </div>
+
+</section>
+        </section>
+
+        <section id="about" class="section">
+            <h2>About Me</h2>
+            <p>
+                I am a Computer Science student passionate about
+                frontend development, problem solving and building
+                user-friendly applications.
+            </p>
+            <p>
+                Skills: HTML, CSS, JavaScript, React, Node.js,
+                Python and C++.
+            </p>
+        </section>
+
+        <section id="projects" class="section">
+            <h2>My Projects</h2>
+
+            <div class="filters">
+                <button class="filter-btn active" data-filter="All">All</button>
+                <button class="filter-btn" data-filter="HTML/CSS">HTML/CSS</button>
+                <button class="filter-btn" data-filter="JavaScript">JavaScript</button>
+            </div>
+
+            <div class="project-container" id="projectContainer">
+                <!-- JavaScript generates project cards here -->
+            </div>
+        </section>
+
+        <section id="contact" class="section">
+            <h2>Contact Me</h2>
+            <p>Email: darahasithanand@gmail.com</p>
+            <p>
+                GitHub:
+                <a href="https://github.com/Hasithanand3" target="_blank">
+                    Visit GitHub
+                </a>
+            </p>
+            <p>
+                LinkedIn:
+                <a href="https://www.linkedin.com/in/dara-hasithanand-69a92037b/"
+                   target="_blank">
+                    Visit LinkedIn
+                </a>
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Dara Hasithanand | All Rights Reserved</p>
+    </footer>
+
+</body>
+</html>
