@@ -1,7 +1,9 @@
 
-console.log("Week 2 JavaScript is running!");
+// ==========================================
+// WEEK 2 - PROJECT DATA
+// ==========================================
 
-// 1. Project data stored in an array of objects
+console.log("Portfolio JavaScript is running!");
 
 const projects = [
     {
@@ -24,27 +26,24 @@ const projects = [
     },
     {
         title: "Weather Application",
-        description: "A weather interface displaying weather information.",
+        description: "A weather application interface.",
         tags: ["JavaScript"],
         link: "https://github.com/Hasithanand3"
     },
     {
         title: "Interactive Web Application",
-        description: "A dynamic application using JavaScript DOM events.",
+        description: "A dynamic application using JavaScript.",
         tags: ["JavaScript"],
         link: "https://github.com/Hasithanand3"
     }
 ];
 
-// 2. Select HTML elements
+// Select elements
 
 const container = document.querySelector("#projectContainer");
 const filterButtons = document.querySelectorAll(".filter-btn");
 
-const hamburger = document.querySelector("#hamburger");
-const navLinks = document.querySelector("#navLinks");
-
-// 3. Render project cards dynamically
+// Render projects
 
 function renderProjects(projectList) {
 
@@ -52,32 +51,38 @@ function renderProjects(projectList) {
 
     projectList.forEach(function(project) {
 
-        const card = `
-            <div class="project-card">
-                <h3>${project.title}</h3>
+        const card = document.createElement("div");
+        card.className = "project-card";
 
-                <p>${project.description}</p>
+        const title = document.createElement("h3");
+        title.textContent = project.title;
 
-                <div class="tags">
-                    ${project.tags.join(" | ")}
-                </div>
+        const description = document.createElement("p");
+        description.textContent = project.description;
 
-                <a href="${project.link}" target="_blank">
-                    View Project →
-                </a>
-            </div>
-        `;
+        const tags = document.createElement("div");
+        tags.className = "tags";
+        tags.textContent = project.tags.join(" | ");
 
-        container.innerHTML += card;
+        const link = document.createElement("a");
+        link.textContent = "View Project →";
+        link.href = project.link;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+
+        card.append(title, description, tags, link);
+
+        container.appendChild(card);
+
     });
 
 }
 
-// 4. Display all projects initially
+// Initial render
 
 renderProjects(projects);
 
-// 5. Filter projects using array.filter()
+// Project filtering
 
 filterButtons.forEach(function(button) {
 
@@ -101,8 +106,6 @@ filterButtons.forEach(function(button) {
 
         renderProjects(filteredProjects);
 
-        // Highlight active filter
-
         filterButtons.forEach(function(btn) {
             btn.classList.remove("active");
         });
@@ -113,7 +116,13 @@ filterButtons.forEach(function(button) {
 
 });
 
-// 6. Mobile hamburger menu
+
+// ==========================================
+// WEEK 2 - HAMBURGER MENU
+// ==========================================
+
+const hamburger = document.querySelector("#hamburger");
+const navLinks = document.querySelector("#navLinks");
 
 hamburger.addEventListener("click", function() {
 
@@ -125,15 +134,172 @@ hamburger.addEventListener("click", function() {
 
 });
 
-// 7. Close menu when navigation link is clicked
-
 document.querySelectorAll(".nav-links a").forEach(function(link) {
 
     link.addEventListener("click", function() {
 
         navLinks.classList.remove("open");
+
         hamburger.setAttribute("aria-expanded", "false");
 
     });
+
+});
+
+
+// ==========================================
+// WEEK 3 - GITHUB API INTEGRATION
+// ==========================================
+
+const repoContainer = document.querySelector("#repoContainer");
+
+async function loadRepos() {
+
+    repoContainer.innerHTML =
+        '<p class="repo-status">Loading repositories...</p>';
+
+    try {
+
+        // Fetch GitHub API
+
+        const response = await fetch(
+            "https://api.github.com/users/Hasithanand3/repos?sort=updated&per_page=100"
+        );
+
+        // Check response
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch GitHub repositories");
+        }
+
+        // Convert response into JSON
+
+        const repos = await response.json();
+
+        // Sort by latest updated
+
+        repos.sort(function(a, b) {
+            return new Date(b.updated_at) - new Date(a.updated_at);
+        });
+
+        // Display first 10 repositories
+
+        const selectedRepos = repos.slice(0, 10);
+
+        if (selectedRepos.length === 0) {
+
+            repoContainer.innerHTML =
+                '<p class="repo-status">No public repositories found.</p>';
+
+            return;
+
+        }
+
+        // Remove loading message
+
+        repoContainer.innerHTML = "";
+
+        // Generate repository cards
+
+        selectedRepos.forEach(function(repo) {
+
+            const card = document.createElement("div");
+            card.className = "repo-card";
+
+            const title = document.createElement("h3");
+            title.textContent = repo.name;
+
+            const description = document.createElement("p");
+            description.textContent =
+                repo.description || "No description yet.";
+
+            const info = document.createElement("div");
+            info.className = "repo-info";
+
+            const language = document.createElement("span");
+            language.textContent =
+                "💻 " + (repo.language || "Not specified");
+
+            const stars = document.createElement("span");
+            stars.textContent =
+                "⭐ " + repo.stargazers_count;
+
+            info.append(language, stars);
+
+            const link = document.createElement("a");
+            link.textContent = "View Repository →";
+            link.href = repo.html_url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+
+            card.append(title, description, info, link);
+
+            repoContainer.appendChild(card);
+
+        });
+
+    } catch (error) {
+
+        console.error("GitHub API Error:", error);
+
+        repoContainer.innerHTML =
+            '<p class="repo-status">Unable to load repositories. Please check your internet connection and try again.</p>';
+
+    }
+
+}
+
+// Load repositories when page opens
+
+loadRepos();
+
+
+// ==========================================
+// WEEK 3 - DARK MODE AND LOCAL STORAGE
+// ==========================================
+
+const themeToggle = document.querySelector("#themeToggle");
+
+// Read saved theme
+
+const savedTheme = localStorage.getItem("theme") || "light";
+
+// Apply theme
+
+function applyTheme(theme) {
+
+    document.body.classList.toggle("dark", theme === "dark");
+
+    themeToggle.textContent =
+        theme === "dark" ? "☀️ Light Mode" : "🌙 Dark Mode";
+
+    themeToggle.setAttribute(
+        "aria-label",
+        theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+    );
+
+}
+
+// Set theme when page loads
+
+applyTheme(savedTheme);
+
+// Toggle theme
+
+themeToggle.addEventListener("click", function() {
+
+    const currentTheme =
+        document.body.classList.contains("dark") ? "dark" : "light";
+
+    const newTheme =
+        currentTheme === "dark" ? "light" : "dark";
+
+    // Save preference
+
+    localStorage.setItem("theme", newTheme);
+
+    // Apply selected theme
+
+    applyTheme(newTheme);
 
 });
