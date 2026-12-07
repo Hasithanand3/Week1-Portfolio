@@ -1,36 +1,61 @@
+# Dara Hasithanand – Personal Portfolio
 
-# Modern Interactive Portfolio & DevStudio
+A responsive personal portfolio website built as part of my SkillMe Full Stack Web Development Internship.
 
-## About
-A responsive personal portfolio website developed as part of my SkillMe Full Stack Web Development Internship - Week 2.
+## Live Demo
+
+Coming soon – GitHub Pages deployment.
+
+## Features
+
+- Responsive design for desktop and mobile
+- Dark mode with localStorage persistence
+- Dynamic project filtering
+- GitHub repositories fetched using GitHub REST API
+- Contact form with client-side validation
+- Accessible form error messages
+- Keyboard navigation and visible focus indicators
+- SEO-friendly page title and meta description
 
 ## Technologies Used
+
 - HTML5
 - CSS3
 - JavaScript
-- DOM Manipulation
-- Media Queries
+- Git and GitHub
+- GitHub REST API
 
-## Features
-- Responsive mobile-first design
-- Mobile hamburger navigation
-- Dynamic project cards using JavaScript objects
-- Category-based project filtering
-- Active filter highlighting
-- Responsive layout for mobile, tablet and desktop
+## Project Structure
 
-## How to Run
-1. Clone this repository.
-2. Open the project folder.
-3. Open index.html using a browser or VS Code Live Server.
+```text
+Week1-Portfolio/
+├── images/
+│   └── profile.jpeg
+├── index.html
+├── style.css
+├── script.js
+└── README.md
+```
 
-## Learning Outcomes
-- Responsive web design
-- JavaScript arrays and objects
-- querySelector and addEventListener
-- DOM manipulation
-- Array filter and forEach methods
+## Screenshot
+
+Add your portfolio screenshot here:
+
+![Portfolio Screenshot](images/portfolio-screenshot.png)
+
+## What I Learned
+
+- Building responsive web interfaces
+- JavaScript form validation
+- Fetching data from REST APIs using async/await
+- Improving accessibility and keyboard navigation
+- Applying SEO best practices
+- Using Git and GitHub for version control
 
 ## Internship
-SkillMe - Full Stack Web Development Internship
-Week 2 Project
+
+Completed as part of the SkillMe Full Stack Web Development Internship – Week 4.
+
+**Developer:** Dara Hasithanand
+
+**GitHub:** https://github.com/Hasithanand3

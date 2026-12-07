@@ -1,9 +1,9 @@
 
+console.log("Portfolio JavaScript is running!");
+
 // ==========================================
 // WEEK 2 - PROJECT DATA
 // ==========================================
-
-console.log("Portfolio JavaScript is running!");
 
 const projects = [
     {
@@ -38,16 +38,24 @@ const projects = [
     }
 ];
 
-// Select elements
+// ==========================================
+// PROJECT RENDERING
+// ==========================================
 
 const container = document.querySelector("#projectContainer");
 const filterButtons = document.querySelectorAll(".filter-btn");
 
-// Render projects
-
 function renderProjects(projectList) {
 
     container.innerHTML = "";
+
+    if (projectList.length === 0) {
+        const emptyMessage = document.createElement("p");
+        emptyMessage.className = "repo-status";
+        emptyMessage.textContent = "No projects found.";
+        container.appendChild(emptyMessage);
+        return;
+    }
 
     projectList.forEach(function(project) {
 
@@ -78,11 +86,11 @@ function renderProjects(projectList) {
 
 }
 
-// Initial render
-
 renderProjects(projects);
 
-// Project filtering
+// ==========================================
+// PROJECT FILTERING
+// ==========================================
 
 filterButtons.forEach(function(button) {
 
@@ -90,32 +98,26 @@ filterButtons.forEach(function(button) {
 
         const category = button.dataset.filter;
 
-        let filteredProjects;
-
-        if (category === "All") {
-
-            filteredProjects = projects;
-
-        } else {
-
-            filteredProjects = projects.filter(function(project) {
-                return project.tags.includes(category);
-            });
-
-        }
+        const filteredProjects =
+            category === "All"
+                ? projects
+                : projects.filter(function(project) {
+                    return project.tags.includes(category);
+                });
 
         renderProjects(filteredProjects);
 
         filterButtons.forEach(function(btn) {
             btn.classList.remove("active");
+            btn.setAttribute("aria-pressed", "false");
         });
 
         button.classList.add("active");
+        button.setAttribute("aria-pressed", "true");
 
     });
 
 });
-
 
 // ==========================================
 // WEEK 2 - HAMBURGER MENU
@@ -126,11 +128,14 @@ const navLinks = document.querySelector("#navLinks");
 
 hamburger.addEventListener("click", function() {
 
-    navLinks.classList.toggle("open");
+    const isOpen = navLinks.classList.toggle("open");
 
-    const isOpen = navLinks.classList.contains("open");
+    hamburger.setAttribute("aria-expanded", String(isOpen));
 
-    hamburger.setAttribute("aria-expanded", isOpen);
+    hamburger.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+    );
 
 });
 
@@ -141,11 +146,11 @@ document.querySelectorAll(".nav-links a").forEach(function(link) {
         navLinks.classList.remove("open");
 
         hamburger.setAttribute("aria-expanded", "false");
+        hamburger.setAttribute("aria-label", "Open navigation menu");
 
     });
 
 });
-
 
 // ==========================================
 // WEEK 3 - GITHUB API INTEGRATION
@@ -155,51 +160,46 @@ const repoContainer = document.querySelector("#repoContainer");
 
 async function loadRepos() {
 
-    repoContainer.innerHTML =
-        '<p class="repo-status">Loading repositories...</p>';
+    repoContainer.setAttribute("aria-busy", "true");
+
+    repoContainer.innerHTML = "";
+
+    const loadingMessage = document.createElement("p");
+    loadingMessage.className = "repo-status";
+    loadingMessage.textContent = "Loading repositories...";
+
+    repoContainer.appendChild(loadingMessage);
 
     try {
-
-        // Fetch GitHub API
 
         const response = await fetch(
             "https://api.github.com/users/Hasithanand3/repos?sort=updated&per_page=100"
         );
 
-        // Check response
-
         if (!response.ok) {
-            throw new Error("Failed to fetch GitHub repositories");
+            throw new Error("Failed to fetch GitHub repositories.");
         }
 
-        // Convert response into JSON
-
         const repos = await response.json();
-
-        // Sort by latest updated
 
         repos.sort(function(a, b) {
             return new Date(b.updated_at) - new Date(a.updated_at);
         });
 
-        // Display first 10 repositories
-
         const selectedRepos = repos.slice(0, 10);
-
-        if (selectedRepos.length === 0) {
-
-            repoContainer.innerHTML =
-                '<p class="repo-status">No public repositories found.</p>';
-
-            return;
-
-        }
-
-        // Remove loading message
 
         repoContainer.innerHTML = "";
 
-        // Generate repository cards
+        if (selectedRepos.length === 0) {
+
+            const message = document.createElement("p");
+            message.className = "repo-status";
+            message.textContent = "No public repositories found.";
+
+            repoContainer.appendChild(message);
+
+            return;
+        }
 
         selectedRepos.forEach(function(repo) {
 
@@ -221,8 +221,7 @@ async function loadRepos() {
                 "💻 " + (repo.language || "Not specified");
 
             const stars = document.createElement("span");
-            stars.textContent =
-                "⭐ " + repo.stargazers_count;
+            stars.textContent = "⭐ " + repo.stargazers_count;
 
             info.append(language, stars);
 
@@ -242,17 +241,24 @@ async function loadRepos() {
 
         console.error("GitHub API Error:", error);
 
-        repoContainer.innerHTML =
-            '<p class="repo-status">Unable to load repositories. Please check your internet connection and try again.</p>';
+        repoContainer.innerHTML = "";
+
+        const errorMessage = document.createElement("p");
+        errorMessage.className = "repo-status";
+        errorMessage.textContent =
+            "Unable to load repositories. Please check your internet connection and try again.";
+
+        repoContainer.appendChild(errorMessage);
+
+    } finally {
+
+        repoContainer.setAttribute("aria-busy", "false");
 
     }
 
 }
 
-// Load repositories when page opens
-
 loadRepos();
-
 
 // ==========================================
 // WEEK 3 - DARK MODE AND LOCAL STORAGE
@@ -260,11 +266,7 @@ loadRepos();
 
 const themeToggle = document.querySelector("#themeToggle");
 
-// Read saved theme
-
 const savedTheme = localStorage.getItem("theme") || "light";
-
-// Apply theme
 
 function applyTheme(theme) {
 
@@ -275,16 +277,14 @@ function applyTheme(theme) {
 
     themeToggle.setAttribute(
         "aria-label",
-        theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+        theme === "dark"
+            ? "Switch to light mode"
+            : "Switch to dark mode"
     );
 
 }
 
-// Set theme when page loads
-
 applyTheme(savedTheme);
-
-// Toggle theme
 
 themeToggle.addEventListener("click", function() {
 
@@ -294,12 +294,228 @@ themeToggle.addEventListener("click", function() {
     const newTheme =
         currentTheme === "dark" ? "light" : "dark";
 
-    // Save preference
-
     localStorage.setItem("theme", newTheme);
 
-    // Apply selected theme
-
     applyTheme(newTheme);
+
+});
+
+// ==========================================
+// WEEK 4 - CONTACT FORM VALIDATION
+// ==========================================
+
+const contactForm = document.querySelector("#contactForm");
+
+const nameInput = document.querySelector("#name");
+const emailInput = document.querySelector("#email");
+const messageInput = document.querySelector("#message");
+
+const nameError = document.querySelector("#nameError");
+const emailError = document.querySelector("#emailError");
+const messageError = document.querySelector("#messageError");
+
+const formStatus = document.querySelector("#formStatus");
+
+// Display an individual field error
+
+function showError(input, errorElement, message) {
+
+    errorElement.textContent = message;
+
+    input.classList.add("invalid");
+
+    input.setAttribute("aria-invalid", "true");
+
+}
+
+// Clear an individual field error
+
+function clearError(input, errorElement) {
+
+    errorElement.textContent = "";
+
+    input.classList.remove("invalid");
+
+    input.removeAttribute("aria-invalid");
+
+}
+
+// Validate name
+
+function validateName() {
+
+    const name = nameInput.value.trim();
+
+    if (name === "") {
+
+        showError(
+            nameInput,
+            nameError,
+            "Please enter your name."
+        );
+
+        return false;
+
+    }
+
+    if (name.length < 2) {
+
+        showError(
+            nameInput,
+            nameError,
+            "Name must contain at least 2 characters."
+        );
+
+        return false;
+
+    }
+
+    clearError(nameInput, nameError);
+
+    return true;
+
+}
+
+// Validate email
+
+function validateEmail() {
+
+    const email = emailInput.value.trim();
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (email === "") {
+
+        showError(
+            emailInput,
+            emailError,
+            "Please enter your email address."
+        );
+
+        return false;
+
+    }
+
+    if (!emailPattern.test(email)) {
+
+        showError(
+            emailInput,
+            emailError,
+            "Please enter a valid email address."
+        );
+
+        return false;
+
+    }
+
+    clearError(emailInput, emailError);
+
+    return true;
+
+}
+
+// Validate message
+
+function validateMessage() {
+
+    const message = messageInput.value.trim();
+
+    if (message === "") {
+
+        showError(
+            messageInput,
+            messageError,
+            "Please enter your message."
+        );
+
+        return false;
+
+    }
+
+    if (message.length < 20) {
+
+        showError(
+            messageInput,
+            messageError,
+            "Message must contain at least 20 characters."
+        );
+
+        return false;
+
+    }
+
+    clearError(messageInput, messageError);
+
+    return true;
+
+}
+
+// Validate while typing
+
+nameInput.addEventListener("input", function() {
+    validateName();
+});
+
+emailInput.addEventListener("input", function() {
+    validateEmail();
+});
+
+messageInput.addEventListener("input", function() {
+    validateMessage();
+});
+
+// Form submission
+
+contactForm.addEventListener("submit", function(event) {
+
+    // Prevent browser page reload
+
+    event.preventDefault();
+
+    // Validate every field
+
+    const isNameValid = validateName();
+    const isEmailValid = validateEmail();
+    const isMessageValid = validateMessage();
+
+    // Stop if any field is invalid
+
+    if (!isNameValid || !isEmailValid || !isMessageValid) {
+
+        formStatus.textContent =
+            "Please correct the errors before submitting.";
+
+        formStatus.className = "form-status error";
+
+        // Focus first invalid field
+
+        if (!isNameValid) {
+            nameInput.focus();
+        } else if (!isEmailValid) {
+            emailInput.focus();
+        } else {
+            messageInput.focus();
+        }
+
+        return;
+
+    }
+
+    // Show success message
+
+    formStatus.textContent =
+        "Thank you! Your message has been validated successfully.";
+
+    formStatus.className = "form-status success";
+
+    // Reset form after successful validation
+
+    contactForm.reset();
+
+    // Clear any remaining errors
+
+    clearError(nameInput, nameError);
+    clearError(emailInput, emailError);
+    clearError(messageInput, messageError);
 
 });
